@@ -20,4 +20,12 @@
       email = "173809390+sqzume@users.noreply.github.com";
     };
   };
+  programs.rofi = {
+    enable = true;
+    terminal = "kitty";
+    extraConfig = {
+      show-icons = true;
+      modi = "drun,run";
+    };
+  };
 }

@@ -22,7 +22,7 @@
         _var = "kitty";
       };
       menu = {
-        _var = "";
+        _var = "rofi -show drun";
       };
       browser = {
         _var = "kitty";
