@@ -36,21 +36,58 @@
           gaps_in = 10;
           gaps_out = 10;
           border_size = 2;
+
+          col = {
+            active_border = {
+              colors = [
+                "rgba(33ccffee)"
+                "rgba(00ff99ee)"
+              ];
+              angle = 45;
+            };
+            inactive_border = "rgba(595959aa)";
+          };
         };
         decoration = {
-          rounding = 5;
+          rounding = 10;
           blur = {
             size = 3;
             passes = 3;
           };
         };
         dwindle.preserve_split = true;
+        misc.focus_on_activate = true;
         input = {
           repeat_delay = 220;
           repeat_rate = 30;
           accel_profile = "flat";
         };
       };
+
+      window_rule = [
+        {
+          name = "suppress-maximize-events";
+          match.class = ".*";
+          suppress_event = "maximize";
+        }
+        {
+          name = "fix-xwayland-drags";
+          match = {
+            class = "^$";
+            title = "^$";
+            xwayland = true;
+            float = true;
+            fullscreen = false;
+            pin = false;
+          };
+          no_focus = true;
+        }
+        {
+          name = "opacity";
+          match.class = "kitty|dev.zed.Zed";
+          opacity = "0.9 0.8";
+        }
+      ];
     };
 
     extraConfig = /* lua */ ''
