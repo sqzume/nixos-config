@@ -104,7 +104,7 @@
       hl.bind(mod .. " + E",      hl.dsp.exec_cmd(fileManager))
       hl.bind(mod .. " + V",      hl.dsp.window.float({ action = "toggle" }))
       hl.bind(mod .. " + SPACE",  hl.dsp.exec_cmd(menu))
-      hl.bind(mod .. " + P",      hl.dsp.window.close())
+      hl.bind(mod .. " + P",      hl.dsp.window.pseudo())
       hl.bind(mod .. " + B",      hl.dsp.exec_cmd(browser))
       hl.bind(mod .. " + F",      hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
       hl.bind(mod .. " + D",      hl.dsp.exec_cmd("slurp | grim -g - - | wl-copy"))
@@ -118,7 +118,7 @@
       for i = 1, 10 do
         local key = i % 10
         hl.bind(mod .. " + " .. key,        hl.dsp.focus({ workspace = i }))
-        hl.bind(mod .. " + SHIFT +" .. key, hl.dsp.window.move({ workspace = i }))
+        hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
       end
     '';
   };
