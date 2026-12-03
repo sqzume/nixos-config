@@ -9,21 +9,31 @@
     };
   };
 
-  outputs = { nixpkgs, home-manager, ... }: {
-    nixosConfigurations.nixos-vm = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./configuration.nix
-        ./hosts/nixos-vm
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            backupFileExtension = "backup";
-            users.sqzume = ./home.nix;
-          };
-        }
-      ];
+  outputs =
+    { nixpkgs, home-manager, ... }:
+    let
+      mkHost =
+        hostDir:
+        nixpkgs.lib.nixosSystem {
+          modules = [
+            ./configuration.nix
+            hostDir
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "backup";
+                users.sqzume = ./home.nix;
+              };
+            }
+          ];
+        };
+    in
+    {
+      nixosConfigurations = {
+        nixos-vm = mkHost ./hosts/nixos-vm;
+        desktop = mkHost ./hosts/desktop;
+      };
     };
-  };
 }
