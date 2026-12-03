@@ -1,6 +1,6 @@
 { ... }:
 {
-  wayland.windowManager.hyprland.hyprland.settings.monitor = [
+  wayland.windowManager.hyprland.settings.monitor = [
     {
       output = "Virtual-1";
       mode = "1920x1080@60";

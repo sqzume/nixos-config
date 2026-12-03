@@ -33,7 +33,7 @@
     {
       nixosConfigurations = {
         nixos-vm = mkHost ./hosts/nixos-vm;
-        desktop = mkHost ./hosts/desktop;
+        nixos = mkHost ./hosts/nixos;
       };
     };
 }
