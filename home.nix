@@ -28,4 +28,5 @@
       modi = "drun,run";
     };
   };
+  programs.google-chrome.enable = true;
 }

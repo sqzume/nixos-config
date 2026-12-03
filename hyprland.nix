@@ -25,7 +25,7 @@
         _var = "rofi -show drun";
       };
       browser = {
-        _var = "kitty";
+        _var = "google-chrome-stable";
       };
       fileManager = {
         _var = "kitty";
