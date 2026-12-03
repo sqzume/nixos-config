@@ -21,12 +21,16 @@
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.sqzume = {
     isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [
+      "wheel"
+      "ydotool"
+    ]; # Enable ‘sudo’ for the user.
     shell = pkgs.fish;
   };
 
   programs.fish.enable = true;
   programs.hyprland.enable = true;
+  programs.ydotool.enable = true;
 
   # 日本語入力 (fcitx5 + mozc)
   i18n.inputMethod = {

@@ -95,6 +95,7 @@
       hl.on("hyprland.start", function()
         hl.exec_cmd("quickshell")
         hl.exec_cmd("fcitx5 -d")
+        hl.exec_cmd("ydotool key 125:1 2:1 125:0 2:0")
       end)
 
       -- きーばいんど
