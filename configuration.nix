@@ -65,6 +65,8 @@
 
   xdg.portal.extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
 
+  environment.sessionVariables.NIXOS_OZONE_WL = "1";
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
