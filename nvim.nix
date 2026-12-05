@@ -9,7 +9,6 @@
     extraPackages = with pkgs; [
       nixd
       nixfmt
-      wl-clipboard
     ];
 
     plugins = with pkgs.vimPlugins; [
