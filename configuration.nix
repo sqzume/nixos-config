@@ -18,7 +18,7 @@
     automatic = true;
     dates = "weekly";
     options = "--delete-older-than 14d";
-  }
+  };
   nix.settings.auto-optimise-store = true;
 
   # Configure network connections interactively with nmcli or nmtui.
