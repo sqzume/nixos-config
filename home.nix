@@ -9,6 +9,10 @@
 
   home.packages = with pkgs; [
     firefox
+    wlogout       # Super+M のログアウトメニュー
+    grim          # スクリーンショット
+    slurp         # 範囲選択
+    wl-clipboard  # wl-copy / wl-paste
   ];
 
   programs.kitty.enable = true;
