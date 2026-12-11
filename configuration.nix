@@ -23,6 +23,7 @@ in
   ];
 
   nixpkgs.config.allowUnfree = true;
+  nix.settings.use-xdg-base-directories = true;
 
   zramSwap.enable = true;
 

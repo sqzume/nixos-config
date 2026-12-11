@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 {
   imports = [
     ./nvim.nix
@@ -38,4 +38,27 @@
   };
   programs.google-chrome.enable = true;
   programs.lazygit.enable = true;
+
+  programs.fish.enable = true;
+  programs.man.generateCaches = false; # ~/.manpath を作らせない
+
+  xdg.enable = true;
+  home.preferXdgDirectories = true;
+  home.pointerCursor.dotIcons.enable = false;
+  gtk.gtk2.configLocation = "${config.xdg.configHome}/gtk-2.0/gtkrc";
+  home.sessionVariables.CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+
+  # 使っていないアプリのテーマを生成しない
+  stylix.targets = {
+    xresources.enable = false;
+    sxiv.enable = false;
+    gtk.flatpakSupport.enable = false;
+    blender.enable = false;
+    forge.enable = false;
+    gedit.enable = false;
+    gtksourceview.enable = false;
+    gdu.enable = false;
+    vencord.enable = false;
+    gnome.enable = false;
+  };
 }
