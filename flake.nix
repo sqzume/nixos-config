@@ -42,7 +42,6 @@
     in
     {
       nixosConfigurations = {
-        nixos-vm = mkHost ./hosts/nixos-vm;
         nixos = mkHost ./hosts/nixos;
       };
     };
