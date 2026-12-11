@@ -7,10 +7,19 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    stylix = {
+      url = "github:nix-community/stylix/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    { nixpkgs, home-manager, ... }:
+    {
+      nixpkgs,
+      home-manager,
+      stylix,
+      ...
+    }:
     let
       mkHost =
         hostDir:
@@ -27,6 +36,7 @@
                 users.sqzume = ./home.nix;
               };
             }
+            stylix.nixosModules.stylix
           ];
         };
     in

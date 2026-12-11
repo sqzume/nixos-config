@@ -1,4 +1,7 @@
-{ ... }:
+{ config, ... }:
+let
+  c = config.lib.stylix.colors;
+in
 {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -31,12 +34,12 @@
           col = {
             active_border = {
               colors = [
-                "rgba(33ccffee)"
-                "rgba(00ff99ee)"
+                "rgb(${c.base0D})"
+                "rgb(${c.base0C})"
               ];
               angle = 45;
             };
-            inactive_border = "rgba(595959aa)";
+            inactive_border = "rgb(${c.base03})";
           };
         };
         decoration = {

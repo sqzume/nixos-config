@@ -1,5 +1,21 @@
 { pkgs, ... }:
 
+let
+  breezex-cursor = pkgs.stdenvNoCC.mkDerivation rec {
+    pname = "breezex-cursor";
+    version = "2.0.1";
+    src = pkgs.fetchurl {
+      url = "https://github.com/ful1e5/BreezeX_Cursor/releases/download/v${version}/BreezeX-Black.tar.xz";
+      hash = "sha256-dzt1UjdIFzQJ7mIoQbD3Sx6AYXpcWz3LtTp6w9BswjM=";
+    };
+    sourceRoot = ".";
+    installPhase = ''
+      mkdir -p $out/share/icons
+      cp -r BreezeX-Black $out/share/icons/
+    '';
+  };
+in
+
 {
   nix.settings.experimental-features = [
     "nix-command"
@@ -85,6 +101,37 @@
     git
     wget
   ];
+
+  stylix = {
+    enable = true;
+    base16Scheme = "${pkgs.base16-schemes}/share/themes/tokyo-night-dark.yaml";
+    polarity = "dark";
+
+    cursor = {
+      package = breezex-cursor;
+      name = "BreezeX-Black";
+      size = 24;
+    };
+
+    fonts = {
+      sansSerif = {
+        package = pkgs.noto-fonts-cjk-sans;
+        name = "Noto Sans CJK JP";
+      };
+      serif = {
+        package = pkgs.noto-fonts-cjk-serif;
+        name = "Noto Serif CJK JP";
+      };
+      monospace = {
+        package = pkgs.noto-fonts;
+        name = "Noto Sans Mono";
+      };
+      emoji = {
+        package = pkgs.noto-fonts-color-emoji;
+        name = "Noto Color Emoji";
+      };
+    };
+  };
 
   fonts.packages = with pkgs; [
     noto-fonts
