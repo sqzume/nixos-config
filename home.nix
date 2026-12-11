@@ -14,6 +14,7 @@
     slurp # 範囲選択
     wl-clipboard # wl-copy / wl-paste
     pavucontrol
+    osu-lazer-bin
   ];
 
   programs.kitty.enable = true;
