@@ -92,6 +92,15 @@ in
         hl.exec_cmd("ydotool key 125:1 2:1 125:0 2:0")
       end)
 
+      -- あにめーしょん
+      hl.curve( "snappy", { type = "bezier", points = { {0.05, 0.9}, {0.1, 1.0} } })
+
+      hl.animation({ leaf = "windows",    enabled = true, speed = 3,  bezier = "snappy", style = "popin 80%" })
+      hl.animation({ leaf = "windowsOut", enabled = true, speed = 2,  bezier = "snappy", style = "popin 80%" })
+      hl.animation({ leaf = "workspaces", enabled = true, speed = 3,  bezier = "snappy", style = "slide" })
+      hl.animation({ leaf = "fade",       enabled = true, speed = 3,  bezier = "snappy" })
+      hl.animation({ leaf = "border",     enabled = true, speed = 5,  bezier = "snappy" })
+
       -- きーばいんど
       hl.bind(mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
       hl.bind(mod .. " + C",      hl.dsp.window.close())
