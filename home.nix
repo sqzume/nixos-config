@@ -33,4 +33,5 @@
     };
   };
   programs.google-chrome.enable = true;
+  programs.lazygit.enable = true;
 }
