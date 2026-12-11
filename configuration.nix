@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 
 let
   breezex-cursor = pkgs.stdenvNoCC.mkDerivation rec {
@@ -145,6 +145,7 @@ in
     noto-fonts-cjk-serif
     noto-fonts-color-emoji
   ];
+  fonts.fontconfig.defaultFonts.monospace = lib.mkAfter [ "Noto Sans Mono CJK JP" ];
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
