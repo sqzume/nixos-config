@@ -16,6 +16,7 @@
     pavucontrol
     osu-lazer-bin
     claude-code
+    obsidian
   ];
 
   programs.kitty.enable = true;
