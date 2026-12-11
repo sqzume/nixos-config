@@ -13,6 +13,7 @@
     grim # スクリーンショット
     slurp # 範囲選択
     wl-clipboard # wl-copy / wl-paste
+    pavucontrol
   ];
 
   programs.kitty.enable = true;
