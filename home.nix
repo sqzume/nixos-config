@@ -15,6 +15,7 @@
     wl-clipboard # wl-copy / wl-paste
     pavucontrol
     osu-lazer-bin
+    claude-code
   ];
 
   programs.kitty.enable = true;
