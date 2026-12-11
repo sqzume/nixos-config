@@ -42,6 +42,12 @@ in
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
 
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "client";
+  };
+  networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
   # Set your time zone.
   time.timeZone = "Asia/Tokyo";
 
