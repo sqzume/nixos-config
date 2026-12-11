@@ -101,6 +101,10 @@
       hl.bind(mod .. " + F",      hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
       hl.bind(mod .. " + D",      hl.dsp.exec_cmd("slurp | grim -g - - | wl-copy"))
 
+      -- まうす
+      hl.bind(mod .. " + mouse:272", hl.dsp.window.drag(),   { mouse = true })  -- Super + 左ドラッグ: 移動
+      hl.bind(mod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })  -- Super + 右ドラッグ: サイズ変更
+
       -- ふぉーかすいどう
       hl.bind(mod .. " + H",  hl.dsp.focus({ direction = "left" }))
       hl.bind(mod .. " + J",  hl.dsp.focus({ direction = "down" }))
