@@ -10,6 +10,17 @@
     open = true;
   };
 
+  fileSystems."/mnt/data" = {
+    device = "/dev/disk/by-uuid/1bd1a8df-6e86-4be0-b62e-e97edf5f432e";
+    fsType = "btrfs";
+    options = [
+      "noauto"
+      "nofail"
+      "compress=zstd"
+      "noatime"
+    ];
+  };
+
   home-manager.users.sqzume.imports = [ ./home.nix ];
 
   fileSystems."/mnt/share" = {
