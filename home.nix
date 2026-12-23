@@ -17,6 +17,8 @@
     osu-lazer-bin
     claude-code
     obsidian
+    discord
+    anki
   ];
 
   programs.kitty.enable = true;
