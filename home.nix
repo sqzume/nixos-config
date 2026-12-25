@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  pkgs-unstable,
+  ...
+}:
 {
   imports = [
     ./nvim.nix
@@ -15,7 +20,7 @@
     wl-clipboard # wl-copy / wl-paste
     pavucontrol
     osu-lazer-bin
-    claude-code
+    pkgs-unstable.claude-code
     obsidian
     discord
     anki
@@ -25,9 +30,14 @@
   programs.gh.enable = true;
   programs.git = {
     enable = true;
-    settings.user = {
-      name = "sqzume";
-      email = "173809390+sqzume@users.noreply.github.com";
+    settings = {
+      user = {
+        name = "sqzume";
+        email = "173809390+sqzume@users.noreply.github.com";
+      };
+      init = {
+        defaultBranch = "main";
+      };
     };
   };
   programs.rofi = {
