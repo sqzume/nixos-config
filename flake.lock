@@ -222,11 +222,32 @@
         "type": "github"
       }
     },
+    "pulsar-mouse-linux": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797809675,
+        "narHash": "sha256-bI5RnKOK61F2+HYBQzyog84SjXBtJHpUsKsGg54Trcg=",
+        "owner": "packerlschupfer",
+        "repo": "pulsar-mouse-linux",
+        "rev": "7c7198d4b419eddbb7fef17ce00a9910d9a4998a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "packerlschupfer",
+        "repo": "pulsar-mouse-linux",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "pulsar-mouse-linux": "pulsar-mouse-linux",
         "stylix": "stylix"
       }
     },

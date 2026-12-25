@@ -12,6 +12,10 @@
       url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pulsar-mouse-linux = {
+      url = "github:packerlschupfer/pulsar-mouse-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -21,7 +25,7 @@
       home-manager,
       stylix,
       ...
-    }:
+    }@inputs:
     let
       pkgs-unstable = import nixpkgs-unstable {
         system = "x86_64-linux";
@@ -31,7 +35,10 @@
       mkHost =
         hostDir:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit pkgs-unstable; };
+          specialArgs = {
+            inherit pkgs-unstable;
+            inherit inputs;
+          };
           modules = [
             ./configuration.nix
             hostDir

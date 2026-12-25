@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   breezex-cursor = pkgs.stdenvNoCC.mkDerivation rec {
@@ -14,6 +19,8 @@ let
       cp -r BreezeX-Black $out/share/icons/
     '';
   };
+
+  pulsar = inputs.pulsar-mouse-linux.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 
 {
@@ -108,6 +115,7 @@ in
     git
     wget
     btrfs-progs
+    pulsar
   ];
 
   stylix = {
@@ -151,6 +159,8 @@ in
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  services.udev.packages = [ pulsar ];
 
   system.stateVersion = "26.11";
 }
