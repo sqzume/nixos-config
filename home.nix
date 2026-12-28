@@ -19,7 +19,7 @@
     slurp # 範囲選択
     wl-clipboard # wl-copy / wl-paste
     pavucontrol
-    osu-lazer-bin
+    pkgs-unstable.osu-lazer-bin
     pkgs-unstable.claude-code
     obsidian
     discord
