@@ -24,6 +24,7 @@
     obsidian
     discord
     anki
+    nodejs
   ];
 
   programs.kitty.enable = true;
@@ -58,7 +59,12 @@
   home.preferXdgDirectories = true;
   home.pointerCursor.dotIcons.enable = false;
   gtk.gtk2.configLocation = "${config.xdg.configHome}/gtk-2.0/gtkrc";
-  home.sessionVariables.CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+  home.sessionVariables = {
+    CLAUDE_CONFIG_DIR = "${config.xdg.configHome}/claude";
+    NPM_CONFIG_CACHE = "${config.xdg.cacheHome}/npm";
+    NPM_CONFIG_USERCONFIG = "${config.xdg.configHome}/npm/npmrc";
+    CUDA_CACHE_PATH = "${config.xdg.cacheHome}/nv";
+  };
 
   # 使っていないアプリのテーマを生成しない
   stylix.targets = {
