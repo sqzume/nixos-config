@@ -25,6 +25,7 @@
     discord
     anki
     nodejs
+    unzip
   ];
 
   programs.kitty.enable = true;
