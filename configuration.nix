@@ -73,6 +73,17 @@ in
   programs.hyprland.enable = true;
   programs.ydotool.enable = true;
 
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+      thunar-archive-plugin
+      thunar-volman
+    ];
+  };
+  programs.xfconf.enable = true;
+  services.gvfs.enable = true;
+  services.tumbler.enable = true;
+
   # 日本語入力 (fcitx5 + mozc)
   i18n.inputMethod = {
     enable = true;
@@ -116,6 +127,7 @@ in
     wget
     btrfs-progs
     pulsar
+    file-roller
   ];
 
   stylix = {
